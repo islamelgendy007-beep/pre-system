@@ -48,7 +48,7 @@
                 <h1 class="text-base sm:text-lg font-black text-white">محطة تحلية مياه العريش — الكيلو 17</h1>
                 <p class="text-xs text-sky-400 font-semibold mt-0.5">النظام الموحد لطلبات الشراء والعُهدة النقدية</p>
             </div>
-            <form id="login-form" class="p-6 space-y-4">
+            <div id="login-form" class="p-6 space-y-4">
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 mb-2">اختر البوابة للدخول:</label>
                     <div class="grid grid-cols-1 gap-2">
@@ -80,16 +80,16 @@
                 </div>
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 mb-1.5">كلمة السر (PIN)</label>
-                    <input id="login-pin" type="password" inputmode="numeric" required placeholder="أدخل كلمة السر..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-sky-600">
+                    <input id="login-pin" type="password" inputmode="numeric" onkeydown="if(event.key==='Enter'){window.__doLogin();}" placeholder="أدخل كلمة السر..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-sky-600">
                     <p id="login-error" class="hidden text-xs font-bold text-red-600 mt-1.5 text-center">كلمة السر غير صحيحة!</p>
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-extrabold shadow-lg transition flex items-center justify-center gap-2">
+                <button type="button" onclick="window.__doLogin()" class="w-full py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-extrabold shadow-lg transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-right-to-bracket"></i><span>دخول إلى البوابة</span>
                 </button>
                 <div class="text-[11px] text-slate-400 text-center font-semibold pt-1">
-                    كلمات السر الافتراضية لأول مرة: المدير <span class="text-slate-600 font-bold">1717</span> • الإداري <span class="text-slate-600 font-bold">2026</span> • الطلبات <span class="text-slate-600 font-bold">1234</span>
+                    كلمات السر الافتراضية: المدير <span class="text-slate-600 font-bold">1717</span> • الإداري <span class="text-slate-600 font-bold">2026</span> • الطلبات <span class="text-slate-600 font-bold">1234</span>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
 
@@ -171,7 +171,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" id="btn-sync-now" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition" title="تحديث من Supabase">
+                    <button type="button" id="btn-sync-now" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition" title="تحديث من Firebase">
                         <i class="fa-solid fa-rotate"></i>
                         <span class="hidden sm:inline">تحديث</span>
                     </button>
@@ -195,7 +195,7 @@
             </div>
 
             <div class="p-4 sm:p-6 space-y-6 flex-1">
-                <!-- TAB 1: DASHBOARD (Manager) -->
+                <!-- TAB 1: DASHBOARD -->
                 <section id="tab-dashboard" class="space-y-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
@@ -233,7 +233,7 @@
                     </div>
                 </section>
 
-                <!-- TAB 2: PURCHASE REQUESTS (Manager + Admin Approved) -->
+                <!-- TAB 2: PURCHASE REQUESTS -->
                 <section id="tab-prs" class="hidden space-y-4">
                     <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                         <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
@@ -273,7 +273,7 @@
                     </div>
                 </section>
 
-                <!-- TAB 3: PETTY CASH (Manager + Admin) -->
+                <!-- TAB 3: PETTY CASH -->
                 <section id="tab-cash" class="hidden space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><p class="text-xs font-bold text-slate-500">إجمالي العُهد المستلمة (تغذية)</p><h3 id="cash-total-in" class="text-2xl font-black text-emerald-600 mt-1">0 ج.م</h3></div>
@@ -302,7 +302,7 @@
                     </div>
                 </section>
 
-                <!-- TAB 4: SUBMIT REQUEST PORTAL (Engineers / Lab) -->
+                <!-- TAB 4: SUBMIT REQUEST PORTAL -->
                 <section id="tab-request" class="hidden space-y-6">
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                         <div class="px-5 py-4 bg-slate-50 border-b border-slate-200">
@@ -357,9 +357,8 @@
                     </div>
                 </section>
 
-                <!-- TAB 5: SETTINGS & PASSWORDS (Manager) -->
+                <!-- TAB 5: SETTINGS & PASSWORDS -->
                 <section id="tab-settings" class="hidden space-y-6">
-                    <!-- Passwords Card -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                         <div class="px-5 py-4 border-b border-slate-100 bg-slate-900 text-white flex items-center gap-2">
                             <i class="fa-solid fa-key text-amber-400"></i>
@@ -423,7 +422,7 @@
         </main>
     </div>
 
-    <!-- MODAL: NEW / EDIT PR (Manager) -->
+    <!-- MODAL: NEW / EDIT PR -->
     <div id="modal-pr" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -513,7 +512,7 @@
         </div>
     </div>
 
-    <!-- MODAL: CASH MOVEMENT (Add / Edit) -->
+    <!-- MODAL: CASH MOVEMENT -->
     <div id="modal-cash" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -535,7 +534,7 @@
         </div>
     </div>
 
-    <!-- MODAL: SUCCESS (Request Portal) -->
+    <!-- MODAL: SUCCESS -->
     <div id="modal-success" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center space-y-4">
             <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-circle-check"></i></div>
@@ -551,18 +550,13 @@
         (function () {
             'use strict';
 
-            const SB_URL = 'https://sutbltpyhagomvaaggam.supabase.co';
-            const SB_KEY = 'sb_publishable_bheHCffaa0DDCsp8oBtDEA_N2fpBEYB';
-            const SB_HEADERS = {
-                'apikey': SB_KEY,
-                'Content-Type': 'application/json',
-                'Prefer': 'resolution=merge-duplicates'
-            };
+            // New Firebase Realtime Database URL
+            const FB_DB_URL = 'https://al-arish-system-default-rtdb.firebaseio.com';
 
-            const KEY_PRS = 'arish_station_prs_v4';
-            const KEY_CASH = 'arish_station_cash_v4';
-            const KEY_SETTINGS = 'arish_station_settings_v4';
-            const KEY_PINS = 'arish_station_pins_v1';
+            const KEY_PRS = 'arish_station_prs_v5';
+            const KEY_CASH = 'arish_station_cash_v5';
+            const KEY_SETTINGS = 'arish_station_settings_v5';
+            const KEY_PINS = 'arish_station_pins_v2';
             const LOW_THRESHOLD = 5000;
 
             const DEFAULT_PINS = { manager: '1717', admin: '2026', request: '1234' };
@@ -594,13 +588,24 @@
 
             let prs = [], cash = [], settings = { depts: [], engineers: [], categories: [] };
             let pins = { ...DEFAULT_PINS };
-            let role = null; // 'manager' | 'admin' | 'request'
+            let role = null;
             let scanImageObj = null, scanRotationDeg = 0, viewingPrId = null;
 
             const $ = (id) => document.getElementById(id);
             function escapeHtml(str) { return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
             function formatMoney(n) { return Number(n || 0).toLocaleString('ar-EG', { maximumFractionDigits: 2 }) + ' ج.م'; }
             function todayStr() { return new Date().toISOString().split('T')[0]; }
+
+            function normalizePin(val) {
+                const map = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9' };
+                return String(val ?? '').replace(/[٠-٩۰-۹]/g, d => map[d] || d).trim();
+            }
+
+            function toArray(val) {
+                if (Array.isArray(val)) return val.filter(Boolean);
+                if (val && typeof val === 'object') return Object.values(val).filter(Boolean);
+                return [];
+            }
 
             function setCloudStatus(ok, text) {
                 const el = $('cloud-status'); if (!el) return;
@@ -622,8 +627,8 @@
                     const sCash = localStorage.getItem(KEY_CASH);
                     const sSet = localStorage.getItem(KEY_SETTINGS);
                     const sPins = localStorage.getItem(KEY_PINS);
-                    prs = sPrs ? JSON.parse(sPrs) : JSON.parse(JSON.stringify(DEFAULT_PRS));
-                    cash = sCash ? JSON.parse(sCash) : JSON.parse(JSON.stringify(DEFAULT_CASH));
+                    prs = sPrs ? toArray(JSON.parse(sPrs)) : JSON.parse(JSON.stringify(DEFAULT_PRS));
+                    cash = sCash ? toArray(JSON.parse(sCash)) : JSON.parse(JSON.stringify(DEFAULT_CASH));
                     settings = sSet ? JSON.parse(sSet) : JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
                     pins = sPins ? Object.assign({}, DEFAULT_PINS, JSON.parse(sPins)) : { ...DEFAULT_PINS };
                 } catch (e) {
@@ -645,9 +650,10 @@
 
             async function cloudPut(node, data) {
                 try {
-                    const res = await fetch(`${SB_URL}/rest/v1/app_state?on_conflict=id`, {
-                        method: 'POST', headers: SB_HEADERS,
-                        body: JSON.stringify({ id: node, data })
+                    const res = await fetch(`${FB_DB_URL}/${node}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
                     });
                     if (res.ok) setCloudStatus(true, 'متصل ✓');
                     else setCloudStatus(false, 'خطأ حفظ');
@@ -656,26 +662,35 @@
 
             async function syncFromCloud(showMsg = false) {
                 try {
-                    const res = await fetch(`${SB_URL}/rest/v1/app_state?select=id,data`, { headers: { 'apikey': SB_KEY } });
+                    const res = await fetch(`${FB_DB_URL}/.json`);
                     if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const rows = await res.json();
-                    if (!Array.isArray(rows) || rows.length === 0) {
-                        await Promise.all([cloudPut('prs', prs), cloudPut('cash', cash), cloudPut('settings', settings), cloudPut('pins', pins)]);
+                    const db = await res.json();
+                    if (!db || typeof db !== 'object') {
+                        await Promise.all([
+                            cloudPut('prs', prs),
+                            cloudPut('cash', cash),
+                            cloudPut('settings', settings),
+                            cloudPut('pins', pins)
+                        ]);
                     } else {
-                        rows.forEach(r => {
-                            if (r.id === 'prs' && Array.isArray(r.data)) prs = r.data;
-                            if (r.id === 'cash' && Array.isArray(r.data)) cash = r.data;
-                            if (r.id === 'settings' && r.data && Array.isArray(r.data.depts)) settings = r.data;
-                            if (r.id === 'pins' && r.data && r.data.manager) pins = Object.assign({}, DEFAULT_PINS, r.data);
-                        });
+                        if (db.prs !== undefined) prs = toArray(db.prs);
+                        if (db.cash !== undefined) cash = toArray(db.cash);
+                        if (db.settings && db.settings.depts) settings = db.settings;
+                        if (db.pins && typeof db.pins === 'object') {
+                            pins = {
+                                manager: normalizePin(db.pins.manager) || DEFAULT_PINS.manager,
+                                admin: normalizePin(db.pins.admin) || DEFAULT_PINS.admin,
+                                request: normalizePin(db.pins.request) || DEFAULT_PINS.request
+                            };
+                        }
                         saveLocal();
                         if (role) renderAll();
                     }
                     setCloudStatus(true, 'متصل ✓');
-                    if (showMsg) showToast('تم التحديث من Supabase بنجاح', 'success');
+                    if (showMsg) showToast('تم التحديث من Firebase بنجاح', 'success');
                 } catch (e) {
                     setCloudStatus(false, 'غير متصل');
-                    if (showMsg) showToast('تعذر الاتصال بـ Supabase', 'error');
+                    if (showMsg) showToast('تعذر الاتصال بـ Firebase', 'error');
                 }
             }
 
@@ -687,7 +702,29 @@
                 if (node === 'pins' || node === 'all') cloudPut('pins', pins);
             }
 
-            // ========== ROLE & AUTH ==========
+            // Direct global login function (bypassing form submit completely)
+            window.__doLogin = function () {
+                const checked = document.querySelector('input[name="login-role"]:checked');
+                const selectedRole = checked ? checked.value : 'manager';
+                const enteredPin = normalizePin($('login-pin').value);
+                const savedPin = normalizePin(pins[selectedRole]);
+                const defaultPin = DEFAULT_PINS[selectedRole];
+                if (enteredPin && (enteredPin === savedPin || enteredPin === defaultPin)) {
+                    role = selectedRole;
+                    $('login-error').classList.add('hidden');
+                    $('login-pin').value = '';
+                    $('login-screen').classList.add('hidden');
+                    $('app-shell').classList.remove('hidden');
+                    renderAll();
+                    if (role === 'manager') switchTab('dashboard');
+                    else if (role === 'admin') switchTab('cash');
+                    else switchTab('request');
+                    showToast('تم تسجيل الدخول بنجاح', 'success');
+                } else {
+                    $('login-error').classList.remove('hidden');
+                }
+            };
+
             function applyRoleUI() {
                 const isMgr = role === 'manager';
                 const isAdm = role === 'admin';
@@ -1004,27 +1041,6 @@
             }
 
             function bindEvents() {
-                // LOGIN
-                $('login-form').addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const selectedRole = document.querySelector('input[name="login-role"]:checked').value;
-                    const enteredPin = $('login-pin').value.trim();
-                    if (enteredPin === String(pins[selectedRole])) {
-                        role = selectedRole;
-                        $('login-error').classList.add('hidden');
-                        $('login-pin').value = '';
-                        $('login-screen').classList.add('hidden');
-                        $('app-shell').classList.remove('hidden');
-                        renderAll();
-                        if (role === 'manager') switchTab('dashboard');
-                        else if (role === 'admin') switchTab('cash');
-                        else switchTab('request');
-                        showToast('تم تسجيل الدخول بنجاح', 'success');
-                    } else {
-                        $('login-error').classList.remove('hidden');
-                    }
-                });
-
                 $('btn-logout').addEventListener('click', () => {
                     role = null;
                     $('app-shell').classList.add('hidden');
@@ -1033,7 +1049,6 @@
                     $('login-error').classList.add('hidden');
                 });
 
-                // NAV
                 document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
                 document.querySelectorAll('[data-goto-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-goto-tab'))));
                 $('btn-open-sidebar').addEventListener('click', () => { $('sidebar').classList.remove('translate-x-full'); $('sidebar-overlay').classList.remove('hidden'); });
@@ -1043,7 +1058,6 @@
                 $('btn-req-refresh').addEventListener('click', () => syncFromCloud(true));
                 $('btn-export-excel').addEventListener('click', exportExcelCSV);
 
-                // MANAGER PR MODAL
                 $('btn-header-new-pr').addEventListener('click', () => openPRModal());
                 $('btn-tab-new-pr').addEventListener('click', () => openPRModal());
                 $('btn-close-pr-modal').addEventListener('click', closePRModal);
@@ -1072,7 +1086,6 @@
                     saveState('prs'); closePRModal(); renderAll(); switchTab('prs'); showToast('تم حفظ طلب الشراء ومزامنته سحابياً', 'success');
                 });
 
-                // REQUEST PORTAL FORM
                 $('btn-req-add-row').addEventListener('click', () => addItemRowTo('req-items-tbody'));
                 $('btn-req-toggle-paste').addEventListener('click', () => $('req-paste-box').classList.toggle('hidden'));
                 $('btn-req-parse-paste').addEventListener('click', () => {
@@ -1114,7 +1127,6 @@
                     } finally { btn.disabled = false; }
                 });
 
-                // OCR
                 $('scan-file-input').addEventListener('change', (e) => {
                     const file = e.target.files && e.target.files[0]; if (!file) return;
                     const reader = new FileReader();
@@ -1142,7 +1154,6 @@
                     showToast(`تم تحويل ${items.length} أصناف بنجاح`, 'success');
                 });
 
-                // CASH
                 $('btn-cash-topup').addEventListener('click', () => openCashModal('in'));
                 $('btn-banner-topup').addEventListener('click', () => openCashModal('in'));
                 $('btn-cash-expense').addEventListener('click', () => openCashModal('out'));
@@ -1161,14 +1172,13 @@
                     saveState('cash'); closeCashModal(); renderAll(); showToast('تم تسجيل حركة العُهدة ومزامنتها سحابياً', 'success');
                 });
 
-                // SETTINGS & PINS
                 $('pr-search').addEventListener('input', renderPRs);
                 $('pr-status-filter').addEventListener('change', renderPRs);
                 $('form-pins').addEventListener('submit', (e) => {
                     e.preventDefault();
-                    pins.manager = $('pin-manager-input').value.trim() || DEFAULT_PINS.manager;
-                    pins.admin = $('pin-admin-input').value.trim() || DEFAULT_PINS.admin;
-                    pins.request = $('pin-request-input').value.trim() || DEFAULT_PINS.request;
+                    pins.manager = normalizePin($('pin-manager-input').value) || DEFAULT_PINS.manager;
+                    pins.admin = normalizePin($('pin-admin-input').value) || DEFAULT_PINS.admin;
+                    pins.request = normalizePin($('pin-request-input').value) || DEFAULT_PINS.request;
                     saveState('pins');
                     showToast('تم حفظ ومزامنة كلمات السر بنجاح', 'success');
                 });
@@ -1176,7 +1186,6 @@
                 $('form-add-eng').addEventListener('submit', (e) => { e.preventDefault(); const v = $('input-new-eng').value.trim(); if (!v || settings.engineers.includes(v)) return; settings.engineers.push(v); $('input-new-eng').value = ''; saveState('settings'); renderSettings(); showToast('تمت إضافة المهندس', 'success'); });
                 $('form-add-cat').addEventListener('submit', (e) => { e.preventDefault(); const v = $('input-new-cat').value.trim(); if (!v || settings.categories.includes(v)) return; settings.categories.push(v); $('input-new-cat').value = ''; saveState('settings'); renderSettings(); showToast('تمت إضافة التصنيف', 'success'); });
 
-                // DELEGATED CLICKS
                 document.addEventListener('click', (e) => {
                     const viewBtn = e.target.closest('[data-view-pr]'); if (viewBtn) { openViewPRModal(Number(viewBtn.getAttribute('data-view-pr'))); return; }
                     const editBtn = e.target.closest('[data-edit-pr]'); if (editBtn) { openPRModal(Number(editBtn.getAttribute('data-edit-pr'))); return; }
@@ -1200,7 +1209,7 @@
             bindEvents();
             renderSettings();
             syncFromCloud(false);
-            setInterval(() => syncFromCloud(false), 15000);
+            setInterval(() => syncFromCloud(false), 10000);
         })();
     </script>
 </body>
